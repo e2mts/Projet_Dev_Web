@@ -60,6 +60,6 @@ Statut - Champ - Type - Remarques
 
 # Relations
 - Category 1 — n Equipment
-- User 1 — n Reservation
+- Utilisateur 1 — n Reservation
 - Equipment 1 — n Reservation
 - Reservation 1 — n UsageLog
