@@ -1,4 +1,4 @@
-# Projet_Dev_Web
+# CONSIGNES Projet_Dev_Web
 Projet scolaire de développement web, thème choisi : location de matériel.
 
 GROUPE X :
