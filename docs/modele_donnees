@@ -1,1 +1,65 @@
+# Modèle de données 
 
+O = obligatoire
+C = fortement conseillé
+F = facultatif
+
+Chaque champ contient une seule valeur.
+
+Les liens entre collections sont des `ObjectId`.
+Tous les documents ont `_id` et `createdAt`.
+
+# Utilisateur
+Statut - Champ - Type - Remarques
+
+(O) prenom String
+(O) nom String
+(O) mail String | **unique dans la BDD** 
+(O) mot_de_passe String | haché, jamais renvoyé par l'API
+(O) role String | `user` ou `admin`
+(C) telephone String
+(O) adresse String
+(O) ville String
+(O) code_postal String
+
+# Category
+Statut - Champ - Type - Remarques
+
+(O) nom String | ex. « Caméras » 
+(F) description String 
+
+# Equipment
+Statut - Champ - Type - Remarques
+
+(O) nom String
+(O) categorie ObjectId | réf. Category 
+(O) marque String
+(O) modele String
+(O) annee Number
+(C) description String
+(O) statut | String | O | `disponible`, `loue`, `maintenance` |
+
+# Reservation
+Statut - Champ - Type - Remarques 
+
+(O) utilisateur ObjectId | réf. User 
+(O) equipement ObjectId | réf. Equipment 
+(O) date_deb Date 
+(O) date_fin Date | doit être après date_deb 
+(O) statut String | `en_attente`, `confirmee`, `terminee`, `annulee` 
+
+# UsageLog (suivi d'usage / historique )
+Statut - Champ - Type - Remarques 
+
+(O) equipement ObjectId | réf. Equipment
+(O) utilisateur ObjectId | réf. User
+(O) reservation ObjectId | réf. Reservation
+(O) date Date
+(O) action String | `sortie`, `retour`, `panne`, `maintenance`
+(F) note String
+
+# Relations
+- Category 1 — n Equipment
+- User 1 — n Reservation
+- Equipment 1 — n Reservation
+- Reservation 1 — n UsageLog
