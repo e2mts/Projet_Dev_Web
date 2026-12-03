@@ -7,7 +7,7 @@ export async function protect(req, res, next) {
         return res.status(401).json({ message: "Non autorisé" });
     }
     try {
-        const decoded = jwt.verify(header.split(" ")[1], process.env.JWT_SECET)
+        const decoded = jwt.verify(header.split(" ")[1], process.env.JWT_SECRET)
         const user = await User.findById(decoded.id);
         if (!user) {
             return res.status(401).json({ message: "Utilisateur introuvable" });
@@ -15,7 +15,7 @@ export async function protect(req, res, next) {
         req.user = user;
         next();
     } catch {
-        res.status(401).json({ message: "Token invalide });
+        res.status(401).json({ message: "Token invalide" });
     }
 }
 
