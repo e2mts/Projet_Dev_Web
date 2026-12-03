@@ -13,4 +13,4 @@ const PORT= process.env.PORT || 5000;
 
 connectDB()
     .then(() => app.listen(PORT, ()=>console.log("API sur http://localhost:5000 ")))
-    .catch((err)=> {console.error(err); ProcessingInstruction.exit(1);})
+    .catch((err)=> {console.error(err); process.exit(1);})
