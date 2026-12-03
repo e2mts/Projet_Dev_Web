@@ -8,7 +8,7 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({status:"ok"}));
 
-const PORT= ProcessingInstruction.env.PORT || 5000;
+const PORT= process.env.PORT || 5000;
 
 connectDB()
     .then(() => app.listen(PORT, ()=>console.log("API sur http://localhost:5000 ")))
