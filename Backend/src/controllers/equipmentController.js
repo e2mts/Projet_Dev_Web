@@ -32,21 +32,28 @@ export async function getEquipements(req, res) {
         handleError(res, error);
     }
 
-    export async function getEquipement(req, res) {
-        try {
-            const equipement = await Equipement.findById(req.params.id).populate("categorie", "nom");
-            if (!equipement) {
-                return res.status(404).json({ message: "Équipement non trouvé" });
-            }
-            res.json(equipement);
-        } catch (error) {
-            handleError(res, error);
+export async function getEquipement(req, res) {
+    try {
+        const equipement = await Equipement.findById(req.params.id).populate("categorie", "nom");
+        if (!equipement) {
+            return res.status(404).json({ message: "Équipement non trouvé" });
         }
+        res.json(equipement);
+    } catch (error) {
+        handleError(res, error);
     }
+}
+
+export async function createEquipment(req, res) {
+    try {
+        const equipment=await Equipment.findByIdAndUpdate(req.params.id, pick(req.body, FIELDS), {new:true, runvalidators: true});
+        if (!equipment) return res.status(404).json({message:"Matériel introuvable"});
+        res.json(equipment);
+    } catch (err) {handleError(res, err); }
+}
 
     /* RESTE A FAIRE POUR L'INSTANT
     
-    - FONCTION DE CREATION D'EQUIPEMENT
     - FONCTION DE MODIFICATION D'EQUIPEMENT
     - FONCTION DE SUPPRESSION D'EQUIPEMENT
 
