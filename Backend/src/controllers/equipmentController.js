@@ -31,6 +31,7 @@ export async function getEquipements(req, res) {
     } catch (error) {
         handleError(res, error);
     }
+}
 
 export async function getEquipement(req, res) {
     try {
@@ -52,9 +53,26 @@ export async function createEquipment(req, res) {
     } catch (err) {handleError(res, err); }
 }
 
-    /* RESTE A FAIRE POUR L'INSTANT
-    
-    - FONCTION DE MODIFICATION D'EQUIPEMENT
-    - FONCTION DE SUPPRESSION D'EQUIPEMENT
+export async function updateEquipment(req, res) {
+  try {
+    const equipment = await Equipment.findByIdAndUpdate(
+      req.params.id, pick(req.body, FIELDS), { new: true, runValidators: true }
+    );
+    if (!equipment) return res.status(404).json({ message: " Matériel introuvable " });
+    res.json(equipment);
+  } catch (err) { handleError(res, err); }
+}
 
-    */
+export async function deleteEquipment(req, res) {
+  try {
+    const active = await Reservation.exists({
+      equipement: req.params.id,
+      statut: { $in: [" en_attente ", " confirmee "] },
+    });
+    if (active) return res.status(409).json({ message: " Des réservations sont en cours " });
+
+    const equipment = await Equipment.findByIdAndDelete(req.params.id);
+    if (!equipment) return res.status(404).json({ message: " Matériel introuvable " });
+    res.status(204).send();
+  } catch (err) { handleError(res, err); }
+}
