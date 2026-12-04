@@ -9,6 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({status:"ok"}));
+app.use("/api/auth", authRoutes);
 
 const PORT= process.env.PORT || 5000;
 
