@@ -1,4 +1,4 @@
-import Equipement from "../models/Equipement.js";
+import Equipement from "../models/Equipment.js";
 import Reservation from "../models/Reservation.js";
 import { handleError, pick, escapeRegex } from "../utils/helpers.js";
 
