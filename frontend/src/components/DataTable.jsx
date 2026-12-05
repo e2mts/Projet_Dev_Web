@@ -1,6 +1,3 @@
-// Tableau générique.
-// columns : [{ key: "nom", label: "Nom", render?: (ligne) => JSX }]
-// actions : (ligne) => JSX  (boutons de la dernière colonne, optionnel)
 export default function DataTable({ columns, rows, actions, emptyText = "Aucun résultat" }) {
   return (
     <div className="table-wrap">

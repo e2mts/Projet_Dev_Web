@@ -1,4 +1,3 @@
-// Pagination générique : page courante, nombre de pages, callback
 export default function Pagination({ page, pages, onChange }) {
   if (!pages || pages <= 1) return null;
   return (
