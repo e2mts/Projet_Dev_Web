@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
   getEquipments, getEquipment, createEquipment, updateEquipment, deleteEquipment,
-} from "../controllers/equipmentController.js ";
+} from "../controllers/equipmentController.js";
 import { protect, checkRole } from "../middlewares/auth.js ";
 
 const router = Router();
