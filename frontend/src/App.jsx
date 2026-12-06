@@ -9,6 +9,7 @@ import MyReservations from "./Pages/MyReservations.jsx";
 import Profile from "./Pages/Profile.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import AdminCategories from "./Pages/admin/AdminCategories.jsx";
+import AdminEquipments from "./Pages/admin/AdminEquipments.jsx";
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/mes-reservations" element={<ProtectedRoute><MyReservations /></ProtectedRoute>} />
         <Route path="/profil" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/admin/categories" element={<AdminRoute><AdminCategories /></AdminRoute>} />
+        <Route path="/admin/materiel" element={<AdminRoute><AdminEquipments /></AdminRoute>} />
       </Routes>
     </>
   );
