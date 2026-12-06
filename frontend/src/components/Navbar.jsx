@@ -25,7 +25,7 @@ export default function Navbar() {
       <div className="user">
         {user ? (
           <>
-            <span>{user.prenom} ({user.role})</span>
+            <NavLink to="/profil">{user.prenom} ({user.role})</NavLink>
             <button className="btn btn-outline btn-sm" onClick={handleLogout}>Déconnexion</button>
           </>
         ) : (
