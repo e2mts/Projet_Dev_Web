@@ -7,6 +7,8 @@ import Catalogue from "./Pages/Catalogue.jsx";
 import EquipmentDetail from "./Pages/EquipmentDetail.jsx";
 import MyReservations from "./Pages/MyReservations.jsx";
 import Profile from "./Pages/Profile.jsx";
+import AdminRoute from "./components/AdminRoute.jsx";
+import AdminCategories from "./Pages/admin/AdminCategories.jsx";
 
 export default function App() {
   return (
@@ -19,6 +21,7 @@ export default function App() {
         <Route path="/materiel/:id" element={<ProtectedRoute><EquipmentDetail /></ProtectedRoute>} />
         <Route path="/mes-reservations" element={<ProtectedRoute><MyReservations /></ProtectedRoute>} />
         <Route path="/profil" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/admin/categories" element={<AdminRoute><AdminCategories /></AdminRoute>} />
       </Routes>
     </>
   );
