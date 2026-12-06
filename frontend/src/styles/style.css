@@ -90,5 +90,17 @@ th { background: var(--bg); color: var(--text); font-weight: 400; }
 .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 16px 0; flex-wrap: wrap; }
 .search { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; min-width: 240px; }
 .pagination { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 16px; }
-.modal-bg { position:
+.modal-bg {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(30, 53, 53, .45); padding: 16px;
+}
+.modal {
+  background: var(--white); border-radius: var(--radius);
+  padding: 24px; width: 100%; max-width: 460px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+}
+.modal h3 { margin-top: 0; }
+.modal .actions { justify-content: flex-end; margin-top: 16px; }
 
