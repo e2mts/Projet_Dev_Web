@@ -11,6 +11,7 @@ import AdminRoute from "./components/AdminRoute.jsx";
 import AdminCategories from "./Pages/admin/AdminCategories.jsx";
 import AdminEquipments from "./Pages/admin/AdminEquipments.jsx";
 import AdminReservations from "./Pages/admin/AdminReservations.jsx";
+import AdminUsage from "./Pages/admin/AdminUsage.jsx";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/admin/categories" element={<AdminRoute><AdminCategories /></AdminRoute>} />
         <Route path="/admin/materiel" element={<AdminRoute><AdminEquipments /></AdminRoute>} />
         <Route path="/admin/reservations" element={<AdminRoute><AdminReservations /></AdminRoute>} />
+        <Route path="/admin/usage" element={<AdminRoute><AdminUsage /></AdminRoute>} />
       </Routes>
     </>
   );
