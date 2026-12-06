@@ -2,7 +2,7 @@ import Equipment from "../models/Equipment.js";
 import Reservation from "../models/Reservation.js";
 import { handleError, pick, escapeRegex } from "../utils/helpers.js";
 
-const FIELDS = ["nom", "categorie", "marque", "modele", "annee", "description", "statut"];
+const FIELDS = ["nom", "categorie", "marque", "modele", "annee", "description", "statut", "image", "hasImage"];
 
 export async function getEquipments(req, res) {
   try {
@@ -21,7 +21,7 @@ export async function getEquipments(req, res) {
     const [data, total] = await Promise.all([
       Equipment.find(filter)
         .populate("categorie", "nom")
-        .sort("nom")
+        .sort({ hasImage: -1, nom: 1 })
         .skip((page - 1) * limit)
         .limit(limit),
       Equipment.countDocuments(filter),

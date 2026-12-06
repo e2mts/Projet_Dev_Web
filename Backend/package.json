@@ -8,7 +8,8 @@
     "dev": "nodemon src/app.js",
     "start": "node src/app.js",
     "seed": "node src/seed.js",
-    "seed:reset": "node src/seed.js --reset"
+    "seed:reset": "node src/seed.js --reset",
+    "images": "node src/fetchImages.js"
   },
   "keywords": [],
   "author": "",

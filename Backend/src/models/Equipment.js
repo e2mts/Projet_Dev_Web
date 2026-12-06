@@ -8,6 +8,8 @@ const equipmentSchema = new mongoose.Schema(
     modele: { type: String, required: true, trim: true },
     annee: { type: Number, required: true },
     description: { type: String, trim: true },
+    image: { type: String, trim: true, default: "" },
+    hasImage: { type: Boolean, default: false },
     statut: {
       type: String,
       enum: ["disponible", "loue", "maintenance"],
