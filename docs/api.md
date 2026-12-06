@@ -78,7 +78,7 @@ Accès : **public** (sans connexion) · **user** (connecté) · **admin**
 
 ### GET /api/equipments
 - **Accès** : public
-- **Rôle** : lister le matériel
+- **Rôle** : lister le matériel (les produits avec photo d'abord, puis par ordre alphabétique)
 - **Query** : `search`, `categorie`, `statut`, `page`, `limit`
 - **Réponses** : 200
 
@@ -90,7 +90,7 @@ Accès : **public** (sans connexion) · **user** (connecté) · **admin**
 ### POST /api/equipments
 - **Accès** : admin
 - **Rôle** : ajouter un matériel
-- **Body** : `nom`, `categorie`, `marque`, `modele`, `annee`, `statut`, `description` (conseillé)
+- **Body** : `nom`, `categorie`, `marque`, `modele`, `annee`, `statut`, `description` (conseillé), `image` (facultatif)
 - **Réponses** : 201 · 400 · 401 · 403
 
 ### PUT /api/equipments/:id

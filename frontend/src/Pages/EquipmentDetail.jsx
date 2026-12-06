@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import api, { errorMessage } from "../services/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
+import ProductImage from "../components/ProductImage.jsx";
 import FormBuilder from "../components/FormBuilder.jsx";
 import { STATUT_MATERIEL } from "../utils/format.js";
 
@@ -37,6 +38,7 @@ export default function EquipmentDetail() {
       <p><Link to="/">← Retour au catalogue</Link></p>
       <div className="detail">
         <div className="card">
+          <ProductImage equipment={equipment} size="detail" />
           <div className="page-header">
             <h2>{equipment.nom}</h2>
             <StatusBadge value={equipment.statut} labels={STATUT_MATERIEL} />

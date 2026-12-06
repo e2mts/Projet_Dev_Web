@@ -29,6 +29,8 @@
 - (O) `annee` : Number
 - (C) `description` : String
 - (O) `statut` : String, `disponible`, `loue` ou `maintenance`
+- (F) `image` : String, chemin de la photo (ex. `/images/materiel/<id>.jpg`), vide si aucune
+- (F) `hasImage` : Boolean, `true` si une photo existe (sert à trier le catalogue)
 
 ## Reservation
 - (O) `utilisateur` : ObjectId, réf. User

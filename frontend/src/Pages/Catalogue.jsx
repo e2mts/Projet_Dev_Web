@@ -5,6 +5,7 @@ import useList from "../components/useList.js";
 import SearchBar from "../components/SearchBar.jsx";
 import Pagination from "../components/Pagination.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
+import ProductImage from "../components/ProductImage.jsx";
 import { STATUT_MATERIEL, toOptions } from "../utils/format.js";
 
 export default function Catalogue() {
@@ -54,6 +55,7 @@ export default function Catalogue() {
       <div className="grid">
         {rows.map((e) => (
           <Link key={e._id} to={`/materiel/${e._id}`} className="card equip-card">
+            <ProductImage equipment={e} />
             <div className="top">
               <span className="tag">{e.categorie?.nom || "Sans catégorie"}</span>
               <StatusBadge value={e.statut} labels={STATUT_MATERIEL} />
