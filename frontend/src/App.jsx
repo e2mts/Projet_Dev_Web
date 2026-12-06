@@ -10,6 +10,7 @@ import Profile from "./Pages/Profile.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import AdminCategories from "./Pages/admin/AdminCategories.jsx";
 import AdminEquipments from "./Pages/admin/AdminEquipments.jsx";
+import AdminReservations from "./Pages/admin/AdminReservations.jsx";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/profil" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/admin/categories" element={<AdminRoute><AdminCategories /></AdminRoute>} />
         <Route path="/admin/materiel" element={<AdminRoute><AdminEquipments /></AdminRoute>} />
+        <Route path="/admin/reservations" element={<AdminRoute><AdminReservations /></AdminRoute>} />
       </Routes>
     </>
   );
