@@ -13,6 +13,7 @@ import AdminEquipments from "./Pages/admin/AdminEquipments.jsx";
 import AdminReservations from "./Pages/admin/AdminReservations.jsx";
 import AdminUsage from "./Pages/admin/AdminUsage.jsx";
 import AdminUsers from "./Pages/admin/AdminUsers.jsx";
+import NotFound from "./Pages/NotFound.jsx";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/admin/reservations" element={<AdminRoute><AdminReservations /></AdminRoute>} />
         <Route path="/admin/usage" element={<AdminRoute><AdminUsage /></AdminRoute>} />
         <Route path="/admin/utilisateurs" element={<AdminRoute><AdminUsers /></AdminRoute>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
