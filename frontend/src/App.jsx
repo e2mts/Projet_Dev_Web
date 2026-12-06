@@ -5,6 +5,7 @@ import Login from "./Pages/Login.jsx";
 import Register from "./Pages/Register.jsx";
 import Catalogue from "./Pages/Catalogue.jsx";
 import EquipmentDetail from "./Pages/EquipmentDetail.jsx";
+import MyReservations from "./Pages/MyReservations.jsx";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/" element={<ProtectedRoute><Catalogue /></ProtectedRoute>} />
         <Route path="/materiel/:id" element={<ProtectedRoute><EquipmentDetail /></ProtectedRoute>} />
+        <Route path="/mes-reservations" element={<ProtectedRoute><MyReservations /></ProtectedRoute>} />
       </Routes>
     </>
   );
