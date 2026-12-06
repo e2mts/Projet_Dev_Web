@@ -39,7 +39,7 @@ export default function AdminReservations() {
   const saveUsage = async ({ action, note }) => {
     await api.post("/usage-logs", { reservation: usageFor._id, action, note });
     setUsageFor(null);
-    setMessage(`${ACTION_USAGE[action]} enregistrée.`);
+    setMessage(`Action « ${ACTION_USAGE[action]} » enregistrée.`);
     reload();
   };
 
