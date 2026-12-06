@@ -104,3 +104,34 @@ th { background: var(--bg); color: var(--text); font-weight: 400; }
 .modal h3 { margin-top: 0; }
 .modal .actions { justify-content: flex-end; margin-top: 16px; }
 
+
+/* En-tête de page */
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.page-header h2 { margin: 0; }
+.muted { color: #5b7272; font-size: .9rem; }
+.success { color: var(--green); font-size: .9rem; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.filters select {
+  font-family: inherit; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px; color: var(--text-dark);
+}
+
+/* Grille du catalogue */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.equip-card { display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s; }
+.equip-card:hover { border-color: var(--turquoise); transform: translateY(-2px); text-decoration: none; }
+.equip-card h3 { margin: 0; font-size: 1.1rem; }
+.equip-card .meta { color: var(--text); font-size: .9rem; }
+.equip-card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tag { font-size: .75rem; color: var(--green); border: 1px solid var(--turquoise); border-radius: 12px; padding: 1px 8px; }
+
+/* Détail */
+.detail { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.detail dt { color: #5b7272; }
+.detail dd { margin: 0; }
+@media (max-width: 760px) { .detail { grid-template-columns: 1fr; } }
+
+.loading { text-align: center; color: #5b7272; padding: 24px; }
+.badge.terminee { background: var(--turquoise); color: var(--white); }
+.badge.admin { background: var(--green); color: var(--white); }
