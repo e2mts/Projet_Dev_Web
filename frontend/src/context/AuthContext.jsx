@@ -36,7 +36,13 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const value = { user, isAdmin: user?.role === "admin", login, register, logout };
+  // Après une modification du profil : on garde le token, on remplace l'utilisateur
+  const updateUser = (newUser) => {
+    localStorage.setItem("user", JSON.stringify(newUser));
+    setUser(newUser);
+  };
+
+  const value = { user, isAdmin: user?.role === "admin", login, register, logout, updateUser };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
